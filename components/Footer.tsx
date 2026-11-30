@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="flex flex-col gap-3">
             <p className="text-overline mb-1">Maison</p>
             <Link href="/maison" className="link-sweep w-fit text-bone-dim hover:text-bone">Story</Link>
-            <Link href="/#collection" className="link-sweep w-fit text-bone-dim hover:text-bone">Collection</Link>
+            <Link href="/collection" className="link-sweep w-fit text-bone-dim hover:text-bone">Collection</Link>
             <Link href="/fitting" className="link-sweep w-fit text-bone-dim hover:text-bone">Private Fitting</Link>
           </div>
           <div className="flex flex-col gap-3">

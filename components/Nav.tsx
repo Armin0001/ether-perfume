@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const LINKS = [
   { href: "/maison", label: "Maison" },
-  { href: "/#collection", label: "Collection" },
+  { href: "/collection", label: "Collection" },
   { href: "/#notes", label: "Notes" },
   { href: "/#atelier", label: "Atelier" },
 ];
