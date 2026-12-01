@@ -95,11 +95,14 @@ export default async function ScentPage({
 
           {/* story */}
           <Reveal>
-            <section className="mx-auto max-w-4xl px-6 py-32 md:py-44">
+            <section
+              aria-labelledby="composition"
+              className="mx-auto max-w-4xl px-6 py-32 md:py-44"
+            >
               <div className="rule mb-16" data-reveal />
-              <p className="text-overline mb-10" data-reveal>
+              <h2 id="composition" className="text-overline mb-10" data-reveal>
                 The Composition
-              </p>
+              </h2>
               <p
                 className="font-display text-2xl font-light leading-[1.5] text-bone md:text-3xl"
                 data-reveal
@@ -111,14 +114,25 @@ export default async function ScentPage({
 
           {/* pyramid */}
           <Reveal>
-            <section className="bg-ink-soft px-6 py-32 md:py-40">
+            <section
+              aria-labelledby="notes"
+              className="bg-ink-soft px-6 py-32 md:py-40"
+            >
+              <div className="mx-auto mb-16 max-w-7xl md:mb-20" data-reveal>
+                <h2 id="notes" className="text-overline">
+                  The Notes
+                </h2>
+                <p className="mt-5 font-display text-lg font-light italic text-bone-dim">
+                  In the order the skin gives them up.
+                </p>
+              </div>
               <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-3 md:gap-12">
                 {scent.pyramid.map((t) => (
                   <div key={t.tier} data-reveal>
                     <div className="flex items-baseline gap-4">
-                      <h2 className="font-display text-3xl font-light italic text-bone">
+                      <h3 className="font-display text-3xl font-light italic text-bone">
                         {t.tier}
-                      </h2>
+                      </h3>
                       <span className="text-[0.6rem] uppercase tracking-[0.35em] text-bone-dim">
                         {t.en}
                       </span>
@@ -137,10 +151,13 @@ export default async function ScentPage({
 
           {/* ritual */}
           <Reveal>
-            <section className="mx-auto max-w-4xl px-6 py-32 text-center md:py-44">
-              <p className="text-overline mb-10" data-reveal>
+            <section
+              aria-labelledby="ritual"
+              className="mx-auto max-w-4xl px-6 py-32 text-center md:py-44"
+            >
+              <h2 id="ritual" className="text-overline mb-10" data-reveal>
                 The Ritual
-              </p>
+              </h2>
               <p
                 className="font-display text-2xl font-light italic leading-[1.5] text-bone-dim md:text-3xl"
                 data-reveal
