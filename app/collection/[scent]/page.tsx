@@ -117,6 +117,10 @@ export default async function ScentPage({
             <section
               aria-labelledby="notes"
               className="bg-ink-soft px-6 py-32 md:py-40"
+              style={{
+                // the hero's vapor, settling: the band keeps the scent's own colour
+                backgroundImage: `radial-gradient(ellipse 70% 60% at 50% 40%, color-mix(in srgb, ${scent.vapor[0]} 18%, transparent), transparent 80%)`,
+              }}
             >
               <div className="mx-auto mb-16 max-w-7xl md:mb-20" data-reveal>
                 <h2 id="notes" className="text-overline">
@@ -129,6 +133,13 @@ export default async function ScentPage({
               <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-3 md:gap-12">
                 {scent.pyramid.map((t) => (
                   <div key={t.tier} data-reveal>
+                    <span
+                      aria-hidden="true"
+                      className="mb-8 block h-px w-16"
+                      style={{
+                        background: `linear-gradient(to right, ${scent.vapor[1]}, transparent)`,
+                      }}
+                    />
                     <div className="flex items-baseline gap-4">
                       <h3 className="font-display text-3xl font-light italic text-bone">
                         {t.tier}
