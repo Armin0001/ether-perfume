@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SCENTS, adjacentScents, getScent } from "@/lib/scents";
+import { SCENTS, adjacentScents, getScent, type Scent } from "@/lib/scents";
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
@@ -181,40 +181,57 @@ export default async function ScentPage({
           {/* prev / next */}
           <nav
             aria-label="Other perfumes"
-            className="mx-auto flex max-w-7xl items-center justify-between border-t border-bone/10 px-6 py-14"
+            className="mx-auto flex max-w-7xl items-center justify-between gap-6 border-t border-bone/10 px-6 py-14 md:py-20"
           >
-            <Link
-              href={`/collection/${prev.slug}`}
-              className="group flex items-center gap-4 text-bone-dim transition-colors hover:text-bone"
-            >
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-500 group-hover:-translate-x-1.5"
-              >
-                ←
-              </span>
-              <span className="text-[0.65rem] uppercase tracking-[0.3em]">
-                {prev.numeral} {prev.name}
-              </span>
-            </Link>
-            <Link
-              href={`/collection/${next.slug}`}
-              className="group flex items-center gap-4 text-bone-dim transition-colors hover:text-bone"
-            >
-              <span className="text-[0.65rem] uppercase tracking-[0.3em]">
-                {next.numeral} {next.name}
-              </span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-500 group-hover:translate-x-1.5"
-              >
-                →
-              </span>
-            </Link>
+            <NeighbourLink scent={prev} direction="prev" />
+            <NeighbourLink scent={next} direction="next" />
           </nav>
         </main>
         <Footer />
       </SmoothScroll>
     </>
+  );
+}
+
+/**
+ * A way out to a neighbouring perfume, carrying that perfume's own colour so
+ * the reader sees where they are going before they read its name.
+ */
+function NeighbourLink({
+  scent,
+  direction,
+}: {
+  scent: Scent;
+  direction: "prev" | "next";
+}) {
+  const isNext = direction === "next";
+  return (
+    <Link
+      href={`/collection/${scent.slug}`}
+      className={`group flex items-center gap-4 md:gap-6 ${isNext ? "flex-row-reverse text-right" : ""}`}
+    >
+      <span
+        aria-hidden="true"
+        className={`inline-block text-bone-dim transition-transform duration-500 ${isNext ? "group-hover:translate-x-1.5" : "group-hover:-translate-x-1.5"}`}
+      >
+        {isNext ? "→" : "←"}
+      </span>
+      <span
+        aria-hidden="true"
+        className="block size-2.5 shrink-0 rounded-full opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          background: `radial-gradient(circle at 35% 35%, ${scent.vapor[1]}, ${scent.vapor[0]})`,
+          boxShadow: `0 0 14px color-mix(in srgb, ${scent.vapor[0]} 55%, transparent)`,
+        }}
+      />
+      <span className="flex flex-col gap-1.5">
+        <span className="text-[0.6rem] uppercase tracking-[0.3em] text-bone-dim">
+          {scent.numeral}
+        </span>
+        <span className="font-display text-2xl font-light italic text-bone-dim transition-colors duration-500 group-hover:text-bone md:text-3xl">
+          {scent.name}
+        </span>
+      </span>
+    </Link>
   );
 }
