@@ -165,7 +165,19 @@ export default async function ScentPage({
             <section
               aria-labelledby="ritual"
               className="mx-auto max-w-4xl px-6 py-32 text-center md:py-44"
+              style={{
+                // what is left on the skin: the band's colour, fainter, in the scent's second hue
+                backgroundImage: `radial-gradient(ellipse 60% 45% at 50% 55%, color-mix(in srgb, ${scent.vapor[1]} 9%, transparent), transparent 75%)`,
+              }}
             >
+              <span
+                aria-hidden="true"
+                className="mx-auto mb-10 block h-px w-24"
+                style={{
+                  background: `linear-gradient(to right, transparent, ${scent.vapor[1]}, transparent)`,
+                }}
+                data-reveal
+              />
               <h2 id="ritual" className="text-overline mb-10" data-reveal>
                 The Ritual
               </h2>
