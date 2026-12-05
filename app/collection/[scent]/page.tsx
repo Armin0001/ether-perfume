@@ -22,9 +22,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const scent = getScent((await params).scent);
   if (!scent) return {};
+  const title = `${scent.name} ${scent.numeral} — ÉTHER`;
+  const description = `${scent.tagline} ${scent.notesLine}.`;
   return {
-    title: `${scent.name} ${scent.numeral} — ÉTHER`,
-    description: `${scent.tagline} ${scent.notesLine}.`,
+    title,
+    description,
+    // openGraph is merged shallowly: without its own, a shared link to this
+    // perfume previews as the house in general. Twitter's card reads from it.
+    openGraph: { title, description, type: "website" },
   };
 }
 
