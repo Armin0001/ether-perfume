@@ -195,12 +195,19 @@ export default async function ScentPage({
             </section>
           </Reveal>
 
-          {/* prev / next */}
+          {/* prev / index / next. On a phone the header hides its links, so
+              this is the only way back to the index short of the footer. */}
           <nav
             aria-label="Other perfumes"
-            className="mx-auto flex max-w-7xl items-center justify-between gap-6 border-t border-bone/10 px-6 py-14 md:py-20"
+            className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-x-6 gap-y-12 border-t border-bone/10 px-6 py-14 md:grid-cols-[1fr_auto_1fr] md:py-20"
           >
             <NeighbourLink scent={prev} direction="prev" />
+            <Link
+              href="/collection"
+              className="link-sweep order-first col-span-2 justify-self-center text-[0.6rem] uppercase tracking-[0.3em] text-bone-dim transition-colors duration-500 hover:text-bone md:order-none md:col-span-1"
+            >
+              All three perfumes
+            </Link>
             <NeighbourLink scent={next} direction="next" />
           </nav>
         </main>
@@ -225,7 +232,7 @@ function NeighbourLink({
   return (
     <Link
       href={`/collection/${scent.slug}`}
-      className={`group flex items-center gap-4 md:gap-6 ${isNext ? "flex-row-reverse text-right" : ""}`}
+      className={`group flex items-center gap-4 md:gap-6 ${isNext ? "flex-row-reverse justify-self-end text-right" : "justify-self-start"}`}
     >
       <span
         aria-hidden="true"
