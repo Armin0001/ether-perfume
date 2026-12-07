@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import Bottle from "@/components/Bottle";
 import ScentVapor from "@/components/ScentVapor";
 import Reveal from "@/components/Reveal";
+import { scentJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 type Params = { scent: string };
 
@@ -48,6 +49,10 @@ export default async function ScentPage({
       <Nav delay={0.4} />
       <SmoothScroll>
         <main>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(scentJsonLd(scent)) }}
+          />
           {/* hero */}
           <section className="relative flex min-h-svh items-center overflow-clip">
             <ScentVapor colors={scent.vapor} />

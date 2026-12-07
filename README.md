@@ -63,6 +63,8 @@ The scent catalog in [`lib/scents.ts`](lib/scents.ts) drives the statically gene
 * every scent has a top, heart and base tier, a price and the copy its page renders,
 * the previous / next links on a scent page wrap around at both ends of the collection.
 
+Each scent page also carries schema.org `Product` data built from the same catalog, in [`lib/structured-data.ts`](lib/structured-data.ts); 3 more tests in [`lib/structured-data.test.ts`](lib/structured-data.test.ts) check that its offer matches the price the page shows and that the data cannot close its own `<script>` tag. 14 tests in all.
+
 ```bash
 npm test
 ```
