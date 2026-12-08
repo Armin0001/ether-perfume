@@ -56,7 +56,7 @@ export default async function ScentPage({
           {/* hero */}
           <section className="relative flex min-h-svh items-center overflow-clip">
             <ScentVapor colors={scent.vapor} />
-            <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 px-6 pb-20 pt-36 md:grid-cols-2 md:gap-10">
+            <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-6 pb-12 pt-24 md:grid-cols-2 md:pb-20 md:pt-36">
               <Reveal>
                 <p className="text-overline" data-reveal>
                   {scent.numeral}&ensp;·&ensp;Eau de Parfum
@@ -96,7 +96,7 @@ export default async function ScentPage({
                   <Bottle
                     hues={scent.hues}
                     name={scent.name}
-                    className="h-[24rem] w-auto md:h-[30rem]"
+                    className="h-[18rem] w-auto sm:h-[24rem] md:h-[30rem]"
                   />
                 </div>
               </Reveal>
