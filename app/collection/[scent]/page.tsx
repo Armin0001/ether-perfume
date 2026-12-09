@@ -109,7 +109,18 @@ export default async function ScentPage({
               aria-labelledby="composition"
               className="mx-auto max-w-4xl px-6 py-32 md:py-44"
             >
-              <div className="rule mb-16" data-reveal />
+              {/* the house rule, drawn in the hero's vapor rather than bone, so
+                  the first section below the hero opens on this perfume's colour
+                  as the notes and the ritual do. vapor[0], not [1]: Solaire's
+                  second hue is a cream too close to bone to read. */}
+              <div
+                aria-hidden="true"
+                className="mb-16 h-px"
+                style={{
+                  background: `linear-gradient(to right, transparent, color-mix(in srgb, ${scent.vapor[0]} 55%, transparent) 20%, color-mix(in srgb, ${scent.vapor[0]} 55%, transparent) 80%, transparent)`,
+                }}
+                data-reveal
+              />
               <h2 id="composition" className="text-overline mb-10" data-reveal>
                 The Composition
               </h2>
