@@ -154,11 +154,14 @@ export default async function ScentPage({
               <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-3 md:gap-12">
                 {scent.pyramid.map((t) => (
                   <div key={t.tier} data-reveal>
+                    {/* the pale hue alone is nearly bone on Solaire, so the
+                        rule catches the light in vapor[1] and settles into the
+                        scent's own vapor[0] before it fades */}
                     <span
                       aria-hidden="true"
                       className="mb-8 block h-px w-16"
                       style={{
-                        background: `linear-gradient(to right, ${scent.vapor[1]}, transparent)`,
+                        background: `linear-gradient(to right, ${scent.vapor[1]}, ${scent.vapor[0]} 45%, transparent)`,
                       }}
                     />
                     <div className="flex items-baseline gap-4">
@@ -195,7 +198,8 @@ export default async function ScentPage({
                 aria-hidden="true"
                 className="mx-auto mb-10 block h-px w-24"
                 style={{
-                  background: `linear-gradient(to right, transparent, ${scent.vapor[1]}, transparent)`,
+                  // vapor[0] at the ends so it reads as this scent, not bone
+                  background: `linear-gradient(to right, transparent, ${scent.vapor[0]} 25%, ${scent.vapor[1]}, ${scent.vapor[0]} 75%, transparent)`,
                 }}
                 data-reveal
               />
