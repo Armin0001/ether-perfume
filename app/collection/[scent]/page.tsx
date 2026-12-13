@@ -12,6 +12,9 @@ import { scentJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 type Params = { scent: string };
 
+/** Tête, Cœur, Fond: each tier's rule outlasts the one before it, as it does on skin. */
+const TIER_RULE_WIDTHS = ["w-8", "w-20", "w-36"] as const;
+
 export function generateStaticParams(): Params[] {
   return SCENTS.map((s) => ({ scent: s.slug }));
 }
@@ -152,14 +155,16 @@ export default async function ScentPage({
                 </p>
               </div>
               <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-3 md:gap-12">
-                {scent.pyramid.map((t) => (
+                {scent.pyramid.map((t, i) => (
                   <div key={t.tier} data-reveal>
                     {/* the pale hue alone is nearly bone on Solaire, so the
                         rule catches the light in vapor[1] and settles into the
-                        scent's own vapor[0] before it fades */}
+                        scent's own vapor[0] before it fades. Its length is how
+                        long the tier stays: the top notes are gone in minutes,
+                        the base is still there hours later. */}
                     <span
                       aria-hidden="true"
-                      className="mb-8 block h-px w-16"
+                      className={`mb-8 block h-px ${TIER_RULE_WIDTHS[i] ?? "w-16"}`}
                       style={{
                         background: `linear-gradient(to right, ${scent.vapor[1]}, ${scent.vapor[0]} 45%, transparent)`,
                       }}
