@@ -217,6 +217,17 @@ export default async function ScentPage({
               >
                 {scent.ritual}
               </p>
+              {/* the ritual describes wearing it; a fitting is where that
+                  happens. Without this the only way to act is back in the
+                  hero, a whole page up. Same link the /collection index ends on. */}
+              <div className="mt-16" data-reveal>
+                <Link
+                  href="/fitting"
+                  className="inline-block border border-amber/60 px-10 py-4 text-[0.7rem] uppercase tracking-[0.34em] text-amber transition-colors duration-500 hover:bg-amber hover:text-ink"
+                >
+                  Reserve a fitting
+                </Link>
+              </div>
             </section>
           </Reveal>
 
