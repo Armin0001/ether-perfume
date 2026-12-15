@@ -95,11 +95,21 @@ export default async function ScentPage({
                 </div>
               </Reveal>
               <Reveal className="flex justify-center md:justify-end md:pr-12">
-                <div data-reveal data-speed="0.92">
+                <div className="relative" data-reveal data-speed="0.92">
+                  {/* light behind the glass, in the scent's own vapor. Minuit's
+                      liquid ends almost as dark as the page, so without it the
+                      foot of the flacon is lost against the ink. */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-x-1/2 -inset-y-[12%]"
+                    style={{
+                      background: `radial-gradient(closest-side, color-mix(in srgb, ${scent.vapor[0]} 42%, transparent), color-mix(in srgb, ${scent.vapor[0]} 16%, transparent) 50%, transparent)`,
+                    }}
+                  />
                   <Bottle
                     hues={scent.hues}
                     name={scent.name}
-                    className="h-[18rem] w-auto sm:h-[24rem] md:h-[30rem]"
+                    className="relative h-[18rem] w-auto sm:h-[24rem] md:h-[30rem]"
                   />
                 </div>
               </Reveal>
