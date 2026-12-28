@@ -164,9 +164,17 @@ export default async function ScentPage({
                   In the order the skin gives them up.
                 </p>
               </div>
-              <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-3 md:gap-12">
+              {/* side by side, each tier shares the band's rows through a
+                  subgrid, so a list of notes that runs to two lines (Minuit's
+                  Fond) no longer drops its description below its neighbours'.
+                  The row gap is zero there: the items' own margins space them. */}
+              <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-3 md:gap-x-12 md:gap-y-0">
                 {scent.pyramid.map((t, i) => (
-                  <div key={t.tier} data-reveal>
+                  <div
+                    key={t.tier}
+                    className="md:row-span-4 md:grid md:grid-rows-subgrid"
+                    data-reveal
+                  >
                     {/* the pale hue alone is nearly bone on Solaire, so the
                         rule catches the light in vapor[1] and settles into the
                         scent's own vapor[0] before it fades. Its length is how
