@@ -48,7 +48,7 @@ export default function Nav({ delay = 1.4 }: { delay?: number }) {
   return (
     <header
       ref={ref}
-      className="fixed inset-x-0 top-0 z-[90] flex items-center justify-between px-6 py-5 md:px-12"
+      className="fixed inset-x-0 top-0 z-[90] flex items-center justify-between px-6 py-5 lg:px-12"
     >
       <Link
         href="/"
@@ -57,7 +57,7 @@ export default function Nav({ delay = 1.4 }: { delay?: number }) {
       >
         ÉTHER
       </Link>
-      <nav className="hidden gap-10 md:flex" aria-label="Primary">
+      <nav className="hidden gap-6 md:flex lg:gap-10" aria-label="Primary">
         {LINKS.map((l) => (
           <Link
             key={l.href}
@@ -70,7 +70,7 @@ export default function Nav({ delay = 1.4 }: { delay?: number }) {
       </nav>
       <Link
         href="/fitting"
-        className="border border-bone/25 px-5 py-2 text-[0.65rem] uppercase tracking-[0.3em] text-bone transition-colors duration-500 hover:border-amber hover:text-amber"
+        className="whitespace-nowrap border border-bone/25 px-5 py-2 text-[0.65rem] uppercase tracking-[0.3em] text-bone transition-colors duration-500 hover:border-amber hover:text-amber"
       >
         Private Fitting
       </Link>
