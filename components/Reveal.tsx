@@ -28,7 +28,10 @@ export default function Reveal({
           .toArray<HTMLElement>("[data-reveal]", ref.current)
           .forEach((el) => {
             gsap.from(el, {
-              autoAlpha: 0,
+              // opacity, not autoAlpha: autoAlpha also sets visibility: hidden,
+              // which drops everything not yet scrolled to out of the tab
+              // order and away from screen readers.
+              opacity: 0,
               y: 48,
               duration: 1.3,
               ease: "power3.out",
