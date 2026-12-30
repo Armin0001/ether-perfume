@@ -31,6 +31,16 @@ body {
   overflow-x: clip;
 }
 
+/* Keyboard focus in the house's own amber: the browser's default ring is drawn
+   for light pages. In the base layer, so the fitting form's fields, which answer
+   focus with their own amber rule, can still opt out with outline-none. */
+@layer base {
+  :focus-visible {
+    outline: 1px solid var(--amber);
+    outline-offset: 6px;
+  }
+}
+
 ::selection {
   background: var(--amber);
   color: var(--ink);
@@ -139,7 +149,8 @@ body {
   transform-origin: right;
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.link-sweep:hover::after {
+.link-sweep:hover::after,
+.link-sweep:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
 }

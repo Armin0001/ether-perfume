@@ -296,7 +296,7 @@ function NeighbourLink({
       </span>
       <span
         aria-hidden="true"
-        className="block size-2.5 shrink-0 rounded-full opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+        className="block size-2.5 shrink-0 rounded-full opacity-70 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
         style={{
           background: `radial-gradient(circle at 35% 35%, ${scent.vapor[1]}, ${scent.vapor[0]})`,
           boxShadow: `0 0 14px color-mix(in srgb, ${scent.vapor[0]} 55%, transparent)`,
@@ -306,7 +306,7 @@ function NeighbourLink({
         <span className="text-[0.6rem] uppercase tracking-[0.3em] text-bone-dim">
           {scent.numeral}
         </span>
-        <span className="font-display text-2xl font-light italic text-bone-dim transition-colors duration-500 group-hover:text-bone md:text-3xl">
+        <span className="font-display text-2xl font-light italic text-bone-dim transition-colors duration-500 group-hover:text-bone group-focus-visible:text-bone md:text-3xl">
           {scent.name}
         </span>
       </span>
