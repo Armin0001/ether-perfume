@@ -29,17 +29,20 @@ export default function Nav({ delay = 1.4 }: { delay?: number }) {
           delay,
           ease: "power3.out",
         });
-        // a whisper of background once the hero is left behind
-        gsap.to(ref.current, {
-          backgroundColor: "rgba(11, 9, 8, 0.72)",
-          backdropFilter: "blur(12px)",
-          duration: 0.4,
-          scrollTrigger: {
-            trigger: document.body,
-            start: () => `${window.innerHeight * 0.7} top`,
-            toggleActions: "play none none reverse",
-          },
-        });
+      });
+      // a whisper of background once the hero is left behind. Outside the
+      // matchMedia on purpose: it is a change of colour, not motion, and without
+      // it a reader who asked for less motion gets the page's text running
+      // straight through the header's.
+      gsap.to(ref.current, {
+        backgroundColor: "rgba(11, 9, 8, 0.72)",
+        backdropFilter: "blur(12px)",
+        duration: 0.4,
+        scrollTrigger: {
+          trigger: document.body,
+          start: () => `${window.innerHeight * 0.7} top`,
+          toggleActions: "play none none reverse",
+        },
       });
     },
     { scope: ref }
